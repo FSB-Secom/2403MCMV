@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregas do Minha Casa, Minha Vida por UF</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+    }
+
+    .mcmv-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    .mcmv-top-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .mcmv-top-logo img {
+      max-width: 420px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mcmv-title {
+      margin: 0;
+      text-align: center;
+      font-size: 38px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .mcmv-subtitle {
+      margin: 12px 0 30px;
+      text-align: center;
+      font-size: 17px;
+      color: #5b5b5b;
+    }
+
+    .mcmv-select-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .mcmv-select {
+      width: 100%;
+      max-width: 300px;
+      padding: 14px 18px;
+      border: 1px solid #cfcfcf;
+      border-radius: 16px;
+      background: #fff;
+      font-size: 16px;
+      color: #111;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .mcmv-cards {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .mcmv-card {
+      min-width: 290px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .mcmv-card.card-uf {
+      background: #eaf0ff;
+    }
+
+    .mcmv-card.card-total {
+      background: #fff4cc;
+    }
+
+    .mcmv-card-label {
+      font-size: 13px;
+      color: #5c5c5c;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .mcmv-card-value {
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .mcmv-card-value.uf {
+      color: #2046ff;
+    }
+
+    .mcmv-panel {
+      background: #f5f7fb;
+      border: 1px solid #e7e7e7;
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.05);
+      padding: 28px 26px 20px;
+      min-height: 520px;
+    }
+
+    .mcmv-chart-box {
+      position: relative;
+      width: 100%;
+      height: 460px;
+    }
+
+    .mcmv-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 56px;
+    }
+
+    .mcmv-footer img {
+      max-width: 420px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .mcmv-wrap {
+        padding: 24px 14px 36px;
+      }
+
+      .mcmv-top-logo img {
+        max-width: 300px;
+      }
+
+      .mcmv-title {
+        font-size: 28px;
+      }
+
+      .mcmv-subtitle {
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+
+      .mcmv-select-row {
+        margin-bottom: 24px;
+      }
+
+      .mcmv-select {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .mcmv-card {
+        width: 100%;
+        min-width: auto;
+      }
+
+      .mcmv-card-value {
+        font-size: 26px;
+      }
+
+      .mcmv-panel {
+        padding: 18px 14px 14px;
+        min-height: 420px;
+      }
+
+      .mcmv-chart-box {
+        height: 340px;
+      }
+
+      .mcmv-footer {
+        margin-top: 42px;
+      }
+
+      .mcmv-footer img {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="mcmv-wrap">
+
+    <!-- TROQUE AQUI pela imagem da marca do MCMV -->
+    <div class="mcmv-top-logo">
+      <img src="mcmv2.png" alt="Minha Casa Minha Vida">
+    </div>
+
+    <h1 class="mcmv-title">Entregas do Minha Casa, Minha Vida por UF</h1>
+    <p class="mcmv-subtitle">Selecione um estado para visualizar a evolução anual das entregas do programa.</p>
+
+    <div class="mcmv-select-row">
+      <select id="estadoSelect" class="mcmv-select">
+        <option value="TOTAL">Brasil</option>
+        <option value="AC">Acre</option>
+        <option value="AL">Alagoas</option>
+        <option value="AM">Amazonas</option>
+        <option value="AP">Amapá</option>
+        <option value="BA">Bahia</option>
+        <option value="CE">Ceará</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="ES">Espírito Santo</option>
+        <option value="GO">Goiás</option>
+        <option value="MA">Maranhão</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="MS">Mato Grosso do Sul</option>
+        <option value="MT">Mato Grosso</option>
+        <option value="PA">Pará</option>
+        <option value="PB">Paraíba</option>
+        <option value="PE">Pernambuco</option>
+        <option value="PI">Piauí</option>
+        <option value="PR">Paraná</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="RN">Rio Grande do Norte</option>
+        <option value="RO">Rondônia</option>
+        <option value="RR">Roraima</option>
+        <option value="RS">Rio Grande do Sul</option>
+        <option value="SC">Santa Catarina</option>
+        <option value="SE">Sergipe</option>
+        <option value="SP">São Paulo</option>
+        <option value="TO">Tocantins</option>
+      </select>
+    </div>
+
+    <div class="mcmv-cards">
+      <div class="mcmv-card card-uf">
+        <div class="mcmv-card-label">UF selecionada</div>
+        <div id="ufNome" class="mcmv-card-value uf">Brasil</div>
+      </div>
+
+      <div class="mcmv-card card-total">
+        <div class="mcmv-card-label">Total 2023–2026</div>
+        <div id="ufTotal" class="mcmv-card-value">1.432.064</div>
+      </div>
+    </div>
+
+    <div class="mcmv-panel">
+      <div class="mcmv-chart-box">
+        <canvas id="graficoMCMV"></canvas>
+      </div>
+    </div>
+
+    <!-- TROQUE AQUI pela imagem do rodapé -->
+    <div class="mcmv-footer">
+      <img src="Assinatura.jpg" alt="Secretaria de Comunicação Social e Governo do Brasil">
+    </div>
+
+  </section>
+
+  <script>
+    const dados = {
+      TOTAL: { nome: "Brasil", valores: [433777, 490074, 467133, 41080], total: 1432064 },
+      AC: { nome: "Acre", valores: [208, 172, 377, 36], total: 793 },
+      AL: { nome: "Alagoas", valores: [6103, 6999, 7292, 571], total: 20965 },
+      AM: { nome: "Amazonas", valores: [2747, 2685, 2284, 104], total: 7820 },
+      AP: { nome: "Amapá", valores: [1069, 202, 276, 14], total: 1561 },
+      BA: { nome: "Bahia", valores: [14705, 13763, 16334, 1157], total: 45959 },
+      CE: { nome: "Ceará", valores: [12200, 17065, 19182, 1914], total: 50361 },
+      DF: { nome: "Distrito Federal", valores: [5451, 2915, 3758, 324], total: 12448 },
+      ES: { nome: "Espírito Santo", valores: [4244, 3810, 3798, 266], total: 12118 },
+      GO: { nome: "Goiás", valores: [28643, 36636, 40058, 3865], total: 109202 },
+      MA: { nome: "Maranhão", valores: [5245, 8353, 11657, 527], total: 25782 },
+      MG: { nome: "Minas Gerais", valores: [49454, 55064, 47675, 4781], total: 156974 },
+      MS: { nome: "Mato Grosso do Sul", valores: [5941, 8083, 8263, 723], total: 23010 },
+      MT: { nome: "Mato Grosso", valores: [8305, 7871, 6817, 684], total: 23677 },
+      PA: { nome: "Pará", valores: [5685, 5905, 8370, 839], total: 20799 },
+      PB: { nome: "Paraíba", valores: [8744, 12904, 12685, 1405], total: 35738 },
+      PE: { nome: "Pernambuco", valores: [16547, 15824, 15922, 1472], total: 49765 },
+      PI: { nome: "Piauí", valores: [4245, 5476, 6078, 538], total: 16337 },
+      PR: { nome: "Paraná", valores: [36041, 41770, 36460, 3309], total: 117580 },
+      RJ: { nome: "Rio de Janeiro", valores: [22117, 22119, 17347, 1778], total: 63361 },
+      RN: { nome: "Rio Grande do Norte", valores: [6319, 10466, 13472, 1461], total: 31718 },
+      RO: { nome: "Rondônia", valores: [2986, 3555, 4280, 322], total: 11143 },
+      RR: { nome: "Roraima", valores: [527, 425, 656, 58], total: 1666 },
+      RS: { nome: "Rio Grande do Sul", valores: [32796, 36891, 38059, 2742], total: 110488 },
+      SC: { nome: "Santa Catarina", valores: [18320, 20857, 17940, 1819], total: 58936 },
+      SE: { nome: "Sergipe", valores: [7354, 7821, 8479, 898], total: 24552 },
+      SP: { nome: "São Paulo", valores: [126569, 140229, 116898, 9248], total: 392944 },
+      TO: { nome: "Tocantins", valores: [1212, 2214, 2716, 225], total: 6367 }
+    };
+
+    function formatarNumero(valor) {
+      return new Intl.NumberFormat('pt-BR').format(valor);
+    }
+
+    const ctx = document.getElementById('graficoMCMV').getContext('2d');
+
+    const grafico = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['2023', '2024', '2025', 'mar/2026'],
+        datasets: [{
+          label: 'Entregas',
+          data: dados.TOTAL.valores,
+          backgroundColor: [
+            'rgba(24,62,255,0.92)',
+            'rgba(24,62,255,0.92)',
+            'rgba(24,62,255,0.92)',
+            '#FFCF00'
+          ],
+          borderRadius: 12,
+          borderSkipped: false,
+          barThickness: 72
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: {
+          duration: 700
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return ' ' + formatarNumero(context.raw) + ' entregas';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              color: '#666',
+              callback: function(value) {
+                return formatarNumero(value);
+              }
+            },
+            grid: {
+              color: '#E1E4EA'
+            },
+            border: {
+              display: false
+            }
+          },
+          x: {
+            ticks: {
+              color: '#666',
+              font: {
+                size: 14
+              }
+            },
+            grid: {
+              display: false
+            },
+            border: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+
+    function atualizarPainel(uf) {
+      const item = dados[uf];
+      document.getElementById('ufNome').textContent = item.nome;
+      document.getElementById('ufTotal').textContent = formatarNumero(item.total);
+      grafico.data.datasets[0].data = item.valores;
+      grafico.update();
+    }
+
+    document.getElementById('estadoSelect').addEventListener('change', function () {
+      atualizarPainel(this.value);
+    });
+
+    atualizarPainel('TOTAL');
+  </script>
+</body>
+</html>
